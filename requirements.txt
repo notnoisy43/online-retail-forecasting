@@ -1,0 +1,8 @@
+pandas>=2.2
+numpy
+matplotlib
+lightgbm>=4.0
+statsmodels>=0.14
+pyarrow
+openpyxl
+jupyter
