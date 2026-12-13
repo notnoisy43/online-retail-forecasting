@@ -3,6 +3,7 @@ numpy
 matplotlib
 lightgbm>=4.0
 statsmodels>=0.14
+scipy
 pyarrow
 openpyxl
 jupyter
