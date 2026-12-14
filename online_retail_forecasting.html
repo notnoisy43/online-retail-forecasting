@@ -7332,12 +7332,7 @@ a.anchor-link {
     if (!diagrams.length) {
       return;
     }
-    const mermaid = (await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.0/mermaid.esm.min.mjs")).default;
-    const elkUrl = "https://cdnjs.cloudflare.com/ajax/libs/mermaid-layout-elk/0.1.9/mermaid-layout-elk.esm.min.mjs";
-    if(elkUrl) {
-      const elkLayouts = (await import(elkUrl)).default;
-      mermaid.registerLayoutLoaders(elkLayouts);
-    }
+    const mermaid = (await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.7.0/mermaid.esm.min.mjs")).default;
     const parser = new DOMParser();
 
     mermaid.initialize({
@@ -7434,8 +7429,7 @@ a.anchor-link {
      * Post-process to ensure mermaid diagrams contain only valid SVG and XHTML.
      */
     function cleanMermaidSvg(svg) {
-      svg = svg.replace(RE_VOID_ELEMENT, replaceVoidElement);
-      return `${SVG_XML_HEADER}${svg}`;
+      return svg.replace(RE_VOID_ELEMENT, replaceVoidElement);
     }
 
 
@@ -7461,285 +7455,6 @@ a.anchor-link {
       }
       return `<${tag} ${rest}>`;
     }
-
-
-  /**
-   * Named HTML entities with their decimal equivalent codes.
-   *
-   * @see https://www.w3.org/TR/WD-html40-970708/sgml/entities.html
-   * */
-  const HTML_ENTITIES = `<!ENTITY Aacute "&#193;">
-<!ENTITY aacute "&#225;">
-<!ENTITY Acirc "&#194;">
-<!ENTITY acirc "&#226;">
-<!ENTITY acute "&#180;">
-<!ENTITY AElig "&#198;">
-<!ENTITY aelig "&#230;">
-<!ENTITY Agrave "&#192;">
-<!ENTITY agrave "&#224;">
-<!ENTITY alefsym "&#8501;">
-<!ENTITY Alpha "&#913;">
-<!ENTITY alpha "&#945;">
-<!ENTITY amp "&#38;">
-<!ENTITY and "&#8869;">
-<!ENTITY ang "&#8736;">
-<!ENTITY Aring "&#197;">
-<!ENTITY aring "&#229;">
-<!ENTITY asymp "&#8776;">
-<!ENTITY Atilde "&#195;">
-<!ENTITY atilde "&#227;">
-<!ENTITY Auml "&#196;">
-<!ENTITY auml "&#228;">
-<!ENTITY bdquo "&#8222;">
-<!ENTITY Beta "&#914;">
-<!ENTITY beta "&#946;">
-<!ENTITY brvbar "&#166;">
-<!ENTITY bull "&#8226;">
-<!ENTITY cap "&#8745;">
-<!ENTITY Ccedil "&#199;">
-<!ENTITY ccedil "&#231;">
-<!ENTITY cedil "&#184;">
-<!ENTITY cent "&#162;">
-<!ENTITY Chi "&#935;">
-<!ENTITY chi "&#967;">
-<!ENTITY circ "&#710;">
-<!ENTITY clubs "&#9827;">
-<!ENTITY cong "&#8773;">
-<!ENTITY copy "&#169;">
-<!ENTITY crarr "&#8629;">
-<!ENTITY cup "&#8746;">
-<!ENTITY curren "&#164;">
-<!ENTITY dagger "&#8224;">
-<!ENTITY Dagger "&#8225;">
-<!ENTITY darr "&#8595;">
-<!ENTITY dArr "&#8659;">
-<!ENTITY deg "&#176;">
-<!ENTITY Delta "&#916;">
-<!ENTITY delta "&#948;">
-<!ENTITY diams "&#9830;">
-<!ENTITY divide "&#247;">
-<!ENTITY Eacute "&#201;">
-<!ENTITY eacute "&#233;">
-<!ENTITY Ecirc "&#202;">
-<!ENTITY ecirc "&#234;">
-<!ENTITY Egrave "&#200;">
-<!ENTITY egrave "&#232;">
-<!ENTITY empty "&#8709;">
-<!ENTITY emsp "&#8195;">
-<!ENTITY ensp "&#8194;">
-<!ENTITY epsilon "&#949;">
-<!ENTITY Epsilon "&#917;">
-<!ENTITY equiv "&#8801;">
-<!ENTITY Eta "&#919;">
-<!ENTITY eta "&#951;">
-<!ENTITY ETH "&#208;">
-<!ENTITY eth "&#240;">
-<!ENTITY Euml "&#203;">
-<!ENTITY euml "&#235;">
-<!ENTITY exist "&#8707;">
-<!ENTITY fnof "&#402;">
-<!ENTITY forall "&#8704;">
-<!ENTITY frac12 "&#189;">
-<!ENTITY frac14 "&#188;">
-<!ENTITY frac34 "&#190;">
-<!ENTITY frasl "&#8260;">
-<!ENTITY Gamma "&#915;">
-<!ENTITY gamma "&#947;">
-<!ENTITY ge "&#8805;">
-<!ENTITY gt "&#62;">
-<!ENTITY harr "&#8596;">
-<!ENTITY hArr "&#8660;">
-<!ENTITY hearts "&#9829;">
-<!ENTITY hellip "&#8230;">
-<!ENTITY Iacute "&#205;">
-<!ENTITY iacute "&#237;">
-<!ENTITY Icirc "&#206;">
-<!ENTITY icirc "&#238;">
-<!ENTITY iexcl "&#161;">
-<!ENTITY Igrave "&#204;">
-<!ENTITY igrave "&#236;">
-<!ENTITY image "&#8465;">
-<!ENTITY infin "&#8734;">
-<!ENTITY int "&#8747;">
-<!ENTITY Iota "&#921;">
-<!ENTITY iota "&#953;">
-<!ENTITY iquest "&#191;">
-<!ENTITY isin "&#8712;">
-<!ENTITY Iuml "&#207;">
-<!ENTITY iuml "&#239;">
-<!ENTITY Kappa "&#922;">
-<!ENTITY kappa "&#954;">
-<!ENTITY Lambda "&#923;">
-<!ENTITY lambda "&#955;">
-<!ENTITY lang "&#9001;">
-<!ENTITY laquo "&#171;">
-<!ENTITY larr "&#8592;">
-<!ENTITY lArr "&#8656;">
-<!ENTITY lceil "&#8968;">
-<!ENTITY ldquo "&#8220;">
-<!ENTITY le "&#8804;">
-<!ENTITY lfloor "&#8970;">
-<!ENTITY lowast "&#8727;">
-<!ENTITY loz "&#9674;">
-<!ENTITY lrm "&#8206;">
-<!ENTITY lsaquo "&#8249;">
-<!ENTITY lsquo "&#8216;">
-<!ENTITY lt "&#60;">
-<!ENTITY macr "&#175;">
-<!ENTITY mdash "&#8212;">
-<!ENTITY micro "&#181;">
-<!ENTITY middot "&#183;">
-<!ENTITY minus "&#8722;">
-<!ENTITY Mu "&#924;">
-<!ENTITY mu "&#956;">
-<!ENTITY nabla "&#8711;">
-<!ENTITY nbsp "&#160;">
-<!ENTITY ndash "&#8211;">
-<!ENTITY ne "&#8800;">
-<!ENTITY ni "&#8715;">
-<!ENTITY not "&#172;">
-<!ENTITY notin "&#8713;">
-<!ENTITY nsub "&#8836;">
-<!ENTITY Ntilde "&#209;">
-<!ENTITY ntilde "&#241;">
-<!ENTITY Nu "&#925;">
-<!ENTITY nu "&#957;">
-<!ENTITY Oacute "&#211;">
-<!ENTITY oacute "&#243;">
-<!ENTITY Ocirc "&#212;">
-<!ENTITY ocirc "&#244;">
-<!ENTITY OElig "&#338;">
-<!ENTITY oelig "&#339;">
-<!ENTITY Ograve "&#210;">
-<!ENTITY ograve "&#242;">
-<!ENTITY oline "&#8254;">
-<!ENTITY Omega "&#937;">
-<!ENTITY omega "&#969;">
-<!ENTITY Omicron "&#927;">
-<!ENTITY omicron "&#959;">
-<!ENTITY oplus "&#8853;">
-<!ENTITY or "&#8870;">
-<!ENTITY ordf "&#170;">
-<!ENTITY ordm "&#186;">
-<!ENTITY Oslash "&#216;">
-<!ENTITY oslash "&#248;">
-<!ENTITY Otilde "&#213;">
-<!ENTITY otilde "&#245;">
-<!ENTITY otimes "&#8855;">
-<!ENTITY Ouml "&#214;">
-<!ENTITY ouml "&#246;">
-<!ENTITY para "&#182;">
-<!ENTITY part "&#8706;">
-<!ENTITY permil "&#8240;">
-<!ENTITY perp "&#8869;">
-<!ENTITY Phi "&#934;">
-<!ENTITY phi "&#966;">
-<!ENTITY Pi "&#928;">
-<!ENTITY pi "&#960;">
-<!ENTITY piv "&#982;">
-<!ENTITY plusmn "&#177;">
-<!ENTITY pound "&#163;">
-<!ENTITY prime "&#8242;">
-<!ENTITY Prime "&#8243;">
-<!ENTITY prod "&#8719;">
-<!ENTITY prop "&#8733;">
-<!ENTITY Psi "&#936;">
-<!ENTITY psi "&#968;">
-<!ENTITY quot "&#34;">
-<!ENTITY radic "&#8730;">
-<!ENTITY rang "&#9002;">
-<!ENTITY raquo "&#187;">
-<!ENTITY rarr "&#8594;">
-<!ENTITY rArr "&#8658;">
-<!ENTITY rceil "&#8969;">
-<!ENTITY rdquo "&#8221;">
-<!ENTITY real "&#8476;">
-<!ENTITY reg "&#174;">
-<!ENTITY rfloor "&#8971;">
-<!ENTITY Rho "&#929;">
-<!ENTITY rho "&#961;">
-<!ENTITY rlm "&#8207;">
-<!ENTITY rsaquo "&#8250;">
-<!ENTITY rsquo "&#8217;">
-<!ENTITY sbquo "&#8218;">
-<!ENTITY Scaron "&#352;">
-<!ENTITY scaron "&#353;">
-<!ENTITY sdot "&#8901;">
-<!ENTITY sect "&#167;">
-<!ENTITY shy "&#173;">
-<!ENTITY Sigma "&#931;">
-<!ENTITY sigma "&#963;">
-<!ENTITY sigmaf "&#962;">
-<!ENTITY sim "&#8764;">
-<!ENTITY spades "&#9824;">
-<!ENTITY sub "&#8834;">
-<!ENTITY sube "&#8838;">
-<!ENTITY sum "&#8721;">
-<!ENTITY sup "&#8835;">
-<!ENTITY sup1 "&#185;">
-<!ENTITY sup2 "&#178;">
-<!ENTITY sup3 "&#179;">
-<!ENTITY supe "&#8839;">
-<!ENTITY szlig "&#223;">
-<!ENTITY Tau "&#932;">
-<!ENTITY tau "&#964;">
-<!ENTITY there4 "&#8756;">
-<!ENTITY Theta "&#920;">
-<!ENTITY theta "&#952;">
-<!ENTITY thetasym "&#977;">
-<!ENTITY thinsp "&#8201;">
-<!ENTITY THORN "&#222;">
-<!ENTITY thorn "&#254;">
-<!ENTITY tilde "&#732;">
-<!ENTITY times "&#215;">
-<!ENTITY trade "&#8482;">
-<!ENTITY Uacute "&#218;">
-<!ENTITY uacute "&#250;">
-<!ENTITY uarr "&#8593;">
-<!ENTITY uArr "&#8657;">
-<!ENTITY Ucirc "&#219;">
-<!ENTITY ucirc "&#251;">
-<!ENTITY Ugrave "&#217;">
-<!ENTITY ugrave "&#249;">
-<!ENTITY uml "&#168;">
-<!ENTITY upsih "&#978;">
-<!ENTITY Upsilon "&#933;">
-<!ENTITY upsilon "&#965;">
-<!ENTITY Uuml "&#220;">
-<!ENTITY uuml "&#252;">
-<!ENTITY weierp "&#8472;">
-<!ENTITY Xi "&#926;">
-<!ENTITY xi "&#958;">
-<!ENTITY Yacute "&#221;">
-<!ENTITY yacute "&#253;">
-<!ENTITY yen "&#165;">
-<!ENTITY Yuml "&#376;">
-<!ENTITY yuml "&#255;">
-<!ENTITY Zeta "&#918;">
-<!ENTITY zeta "&#950;">
-<!ENTITY zwj "&#8205;">
-<!ENTITY zwnj "&#8204;">`.replace(/\n/g, ' ');
-
-  /**
-   * A reasonably strict xml declaration.
-   */
-  const XML_DECL = '<?xml version="1.0" standalone="no"?>';
-
-  /**
-   * The beginning of the XML doctype declaration.
-   */
-  const DOCTYPE_START = `<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [`;
-
-  /**
-   * The end of the XML docype declaration.
-   */
-  const DOCTYPE_END = ']>';
-
-  /**
-   * A full header for an SVG XML document.
-   */
-  const SVG_XML_HEADER = `${XML_DECL}
-    ${DOCTYPE_START}${HTML_ENTITIES}${DOCTYPE_END}`;
 
     void Promise.all([...diagrams].map(renderOneMarmaid));
   });
@@ -7802,9 +7517,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%D0%9F%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D1%96%D0%B2-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%80%D0%B8%D1%82%D0%B5%D0%B9%D0%BB%D0%B5%D1%80%D0%B0-(Online-Retail-II)">Прогнозування продажів онлайн-ритейлера (Online Retail II)<a class="anchor-link" href="#%D0%9F%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D1%96%D0%B2-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%80%D0%B8%D1%82%D0%B5%D0%B9%D0%BB%D0%B5%D1%80%D0%B0-(Online-Retail-II)">¶</a></h1><p><strong>Команда:</strong> Хіта Олекса, Кравчук Андрій, Шумилович Матвій</p>
-<p><strong>Дані:</strong> <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">UCI Online Retail II</a>: транзакції британського онлайн-магазину подарункових і декоративних товарів, 01.12.2009–09.12.2011, ≈1,07 млн рядків.</p>
-<p><strong>Задача цього ноутбука:</strong> пройти шлях від сирих транзакцій до рішення про закупівлі: очищення, чесна валідація, базові моделі, а далі — власний підхід через клієнтів магазину й оцінка прогнозів у фунтах, а не лише у відсотках похибки.</p>
+<h1 id="%D0%9F%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D1%96%D0%B2-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%80%D0%B8%D1%82%D0%B5%D0%B9%D0%BB%D0%B5%D1%80%D0%B0-(Online-Retail-II)">Прогнозування продажів онлайн-ритейлера (Online Retail II)<a class="anchor-link" href="#%D0%9F%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D1%96%D0%B2-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D1%80%D0%B8%D1%82%D0%B5%D0%B9%D0%BB%D0%B5%D1%80%D0%B0-(Online-Retail-II)">¶</a></h1><p>Команда: Хіта Олекса, Кравчук Андрій, Шумилович Матвій</p>
+<p>Дані: <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">UCI Online Retail II</a>: транзакції британського онлайн-магазину подарункових і декоративних товарів, 01.12.2009–09.12.2011, ≈1,07 млн рядків.</p>
+<p>Задача цього ноутбука: пройти шлях від сирих транзакцій до рішення про закупівлі: очищення, чесна валідація, базові моделі, а далі — власний підхід через клієнтів магазину й оцінка прогнозів у фунтах, а не лише у відсотках похибки.</p>
 <table>
 <thead>
 <tr>
@@ -7870,7 +7585,7 @@ a.anchor-link {
 <td>5</td>
 <td>Чи можна прогнозувати компанію через її клієнтів?</td>
 <td>Tweedie-модель на щотижневих знімках ~5,8 тис. клієнтів</td>
-<td><strong>єдина модель без систематичного заниження</strong> (bias −0.4%, p = 0.89; у LightGBM −10%, p = 0.002); MAPE 8.7%, на рівні найкращих</td>
+<td>єдина модель без систематичного заниження (bias −0.4%, p = 0.89; у LightGBM −10%, p = 0.002); MAPE 8.7%, на рівні найкращих</td>
 </tr>
 <tr>
 <td>6</td>
@@ -7882,7 +7597,7 @@ a.anchor-link {
 <td>7</td>
 <td>Скільки це коштує в £?</td>
 <td>квантильний newsvendor на 100 SKU з обмеженням бюджету</td>
-<td><strong>−15% витрат</strong> проти «закупити як торік» за того ж рівня сервісу; перевага є в усіх 5 сценаріях витрат</td>
+<td>−15% витрат проти «закупити як торік» за того ж рівня сервісу; перевага є в усіх 5 сценаріях витрат</td>
 </tr>
 </tbody>
 </table>
@@ -7949,13 +7664,13 @@ a.anchor-link {
 <span class="k">if</span> <span class="n">PQ</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
     <span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">PQ</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">XL</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>                                          <span class="c1"># автозавантаження з UCI</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">XL</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">io</span><span class="o">,</span><span class="w"> </span><span class="nn">zipfile</span><span class="o">,</span><span class="w"> </span><span class="nn">urllib.request</span>
         <span class="n">DATA</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip"</span>
         <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()))</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">DATA</span><span class="p">)</span>
     <span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="n">XL</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Invoice"</span><span class="p">,</span> <span class="s2">"StockCode"</span><span class="p">,</span> <span class="s2">"Description"</span><span class="p">,</span> <span class="s2">"Country"</span><span class="p">]:</span>   <span class="c1"># змішані типи (int/str)</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Invoice"</span><span class="p">,</span> <span class="s2">"StockCode"</span><span class="p">,</span> <span class="s2">"Description"</span><span class="p">,</span> <span class="s2">"Country"</span><span class="p">]:</span>
         <span class="n">raw</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">(),</span> <span class="n">raw</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">))</span>
     <span class="n">raw</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">PQ</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
@@ -8197,8 +7912,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Найбільші рядки: чи є «замовлення-помилки», які одразу скасували?</span>
-<span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"InvoiceNo"</span><span class="p">,</span> <span class="s2">"InvoiceDate"</span><span class="p">,</span> <span class="s2">"StockCode"</span><span class="p">,</span> <span class="s2">"Description"</span><span class="p">,</span> <span class="s2">"Quantity"</span><span class="p">,</span> <span class="s2">"UnitPrice"</span><span class="p">,</span> <span class="s2">"CustomerID"</span><span class="p">]</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"InvoiceNo"</span><span class="p">,</span> <span class="s2">"InvoiceDate"</span><span class="p">,</span> <span class="s2">"StockCode"</span><span class="p">,</span> <span class="s2">"Description"</span><span class="p">,</span> <span class="s2">"Quantity"</span><span class="p">,</span> <span class="s2">"UnitPrice"</span><span class="p">,</span> <span class="s2">"CustomerID"</span><span class="p">]</span>
 <span class="n">raw</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">raw</span><span class="o">.</span><span class="n">Quantity</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">cols</span><span class="p">]</span>
 </pre></div>
 </div>
@@ -8314,12 +8028,12 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Що бачимо:</strong></p>
+<p>Що бачимо:</p>
 <ul>
-<li><strong>Дублікати</strong> (~3%) — здебільшого технічні повтори рядків; видаляємо.</li>
-<li><strong>Скасування</strong> — окремі рядки з від'ємною кількістю. Найбільші «продажі» (80 995 і 74 215 шт.) скасовані тим самим клієнтом того ж дня: без обробки вони дали б фіктивні піки попиту. Тому шукаємо <strong>пари «продаж ↔ скасування»</strong> (той самий клієнт, товар і кількість, скасування пізніше за продаж) і видаляємо обидва рядки.</li>
-<li><strong>UnitPrice ≤ 0</strong> і <strong>службові коди</strong> — це не попит, видаляємо.</li>
-<li><strong>Пропущений CustomerID</strong> (~23%) — це реальні продажі (гостьові замовлення). Для прогнозу <em>обсягу продажів</em> залишаємо їх; для клієнтської аналітики вони б не підійшли.</li>
+<li>Дублікати (~3%) — здебільшого технічні повтори рядків; видаляємо.</li>
+<li>Скасування — окремі рядки з від'ємною кількістю. Найбільші «продажі» (80 995 і 74 215 шт.) скасовані тим самим клієнтом того ж дня: без обробки вони дали б фіктивні піки попиту. Тому шукаємо пари «продаж ↔ скасування» (той самий клієнт, товар і кількість, скасування пізніше за продаж) і видаляємо обидва рядки.</li>
+<li>UnitPrice ≤ 0 і службові коди — це не попит, видаляємо.</li>
+<li>Пропущений CustomerID (~23%) — це реальні продажі (гостьові замовлення). Для прогнозу <em>обсягу продажів</em> залишаємо їх; для клієнтської аналітики вони б не підійшли.</li>
 </ul>
 </div>
 </div>
@@ -8339,7 +8053,6 @@ a.anchor-link {
 <span class="n">sales</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="o">~</span><span class="n">df</span><span class="o">.</span><span class="n">is_cancel</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">df</span><span class="o">.</span><span class="n">is_service</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">Quantity</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">UnitPrice</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)]</span>
 <span class="n">canc</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">is_cancel</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">df</span><span class="o">.</span><span class="n">is_service</span><span class="p">]</span>
 
-<span class="c1"># Пари «продаж ↔ скасування»: для кожного скасування беремо останній відповідний продаж до нього</span>
 <span class="n">c</span> <span class="o">=</span> <span class="n">canc</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"CustomerID"</span><span class="p">])</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">names</span><span class="o">=</span><span class="s2">"c_idx"</span><span class="p">)</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">Quantity</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="o">.</span><span class="n">Quantity</span><span class="p">)</span>
 <span class="n">s</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"CustomerID"</span><span class="p">])</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">names</span><span class="o">=</span><span class="s2">"s_idx"</span><span class="p">)</span>
 <span class="n">pairs</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"CustomerID"</span><span class="p">,</span> <span class="s2">"StockCode"</span><span class="p">,</span> <span class="s2">"Quantity"</span><span class="p">],</span> <span class="n">suffixes</span><span class="o">=</span><span class="p">(</span><span class="s2">"_c"</span><span class="p">,</span> <span class="s2">"_s"</span><span class="p">))</span>
@@ -8381,7 +8094,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Пропуски в часі.</strong> Магазин не працює щосуботи та на свята (Різдво–Новий рік, UK bank holidays). Це не пропуски даних, а <strong>справжні нулі</strong> продажів: при агрегації заповнюємо їх нулем і даємо моделям ознаку «день тижня / святковий період». Останній день (09.12.2011) неповний — транзакції лише до обіду, тому відсікаємо його.</p>
+<p>Пропуски в часі. Магазин не працює щосуботи та на свята (Різдво–Новий рік, UK bank holidays). Це не пропуски даних, а справжні нулі продажів: при агрегації заповнюємо їх нулем і даємо моделям ознаку «день тижня / святковий період». Останній день (09.12.2011) неповний — транзакції лише до обіду, тому відсікаємо його.</p>
 </div>
 </div>
 </div>
@@ -8536,13 +8249,13 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Характеристики ряду:</strong></p>
+<p>Характеристики ряду:</p>
 <ul>
-<li><strong>Тижнева сезонність</strong> — найсильніший патерн: субота = 0, неділя (≈½ буднього дня) і п'ятниця слабші, пік у вівторок і четвер.</li>
-<li><strong>Річна сезонність</strong> — зростання з вересня до піку в листопаді (передріздвяні подарунки, B2B-гуртівники), різкий спад у грудні–січні. Повторюється в обох роках.</li>
-<li><strong>Тренд</strong> — помірний: 2011 рік трохи вищий за 2010 у другому півріччі.</li>
-<li><strong>Шум і викиди</strong> — денна виручка дуже волатильна через великі гуртові замовлення (окремі дні в 2–3 рази вищі за сусідні).</li>
-<li>Лише <strong>2 річні цикли</strong> — для навчання річної сезонності в моделі даних мало.</li>
+<li>Тижнева сезонність — найсильніший патерн: субота = 0, неділя (≈½ буднього дня) і п'ятниця слабші, пік у вівторок і четвер.</li>
+<li>Річна сезонність — зростання з вересня до піку в листопаді (передріздвяні подарунки, B2B-гуртівники), різкий спад у грудні–січні. Повторюється в обох роках.</li>
+<li>Тренд — помірний: 2011 рік трохи вищий за 2010 у другому півріччі.</li>
+<li>Шум і викиди — денна виручка дуже волатильна через великі гуртові замовлення (окремі дні в 2–3 рази вищі за сусідні).</li>
+<li>Лише 2 річні цикли — для навчання річної сезонності в моделі даних мало.</li>
 </ul>
 </div>
 </div>
@@ -8672,14 +8385,14 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Висновок щодо агрегації:</strong></p>
+<p>Висновок щодо агрегації:</p>
 <ul>
-<li><strong>Місячний</strong> ряд — лише 24 точки: замало для валідації.</li>
-<li><strong>Тижневий</strong> — ~105 точок, гладкий, але губить тижневий патерн і дає мало вікон для бектесту.</li>
-<li><strong>Денний рівень SKU</strong> — дуже переривчастий (у типового топ-SKU продажі відсутні в значній частці робочих днів, CV &gt; 1), потребує спеціальних методів (Croston, TSB, глобальні ML-моделі).</li>
-<li><strong>Країни</strong> — 85% виручки дає UK, інші ряди короткі й шумні.</li>
+<li>Місячний ряд — лише 24 точки: замало для валідації.</li>
+<li>Тижневий — ~105 точок, гладкий, але губить тижневий патерн і дає мало вікон для бектесту.</li>
+<li>Денний рівень SKU — дуже переривчастий (у типового топ-SKU продажі відсутні в значній частці робочих днів, CV &gt; 1), потребує спеціальних методів (Croston, TSB, глобальні ML-моделі).</li>
+<li>Країни — 85% виручки дає UK, інші ряди короткі й шумні.</li>
 </ul>
-<p>➡️ <strong>Базовий рівень проєкту: загальна денна виручка компанії.</strong> Він достатньо довгий для чесного бектестингу і містить обидві сезонності. Рівні SKU/країн — наступний крок (ієрархічне прогнозування з узгодженням).</p>
+<p>➡️ Базовий рівень проєкту: загальна денна виручка компанії. Він достатньо довгий для чесного бектестингу і містить обидві сезонності. Рівні SKU/країн — наступний крок (ієрархічне прогнозування з узгодженням).</p>
 </div>
 </div>
 </div>
@@ -8691,8 +8404,8 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h2 id="2.-%D0%A1%D1%85%D0%B5%D0%BC%D0%B0-%D0%B2%D0%B0%D0%BB%D1%96%D0%B4%D0%B0%D1%86%D1%96%D1%97-(Data-Leakage-&amp;-Split)">2. Схема валідації (Data Leakage &amp; Split)<a class="anchor-link" href="#2.-%D0%A1%D1%85%D0%B5%D0%BC%D0%B0-%D0%B2%D0%B0%D0%BB%D1%96%D0%B4%D0%B0%D1%86%D1%96%D1%97-(Data-Leakage-&amp;-Split)">¶</a></h2><h3 id="%D0%93%D0%BE%D1%80%D0%B8%D0%B7%D0%BE%D0%BD%D1%82-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F">Горизонт прогнозування<a class="anchor-link" href="#%D0%93%D0%BE%D1%80%D0%B8%D0%B7%D0%BE%D0%BD%D1%82-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F">¶</a></h3><p><strong>H = 28 днів</strong> (4 тижні) — типовий цикл закупівлі/поповнення складу для постачальника подарункових товарів: прогноз має бути готовий заздалегідь на весь наступний місяць.</p>
-<h3 id="Rolling-origin-backtesting-(expanding-window)">Rolling-origin backtesting (expanding window)<a class="anchor-link" href="#Rolling-origin-backtesting-(expanding-window)">¶</a></h3><p>Випадковий <code>train_test_split</code> для часових рядів неприпустимий: модель «бачила б майбутнє». Натомість — 6 послідовних фолдів: навчаємось на всій історії до точки відсічення, прогнозуємо наступні 28 днів, зсуваємо точку на 28 днів. Тестові вікна покривають червень–грудень 2011, <strong>включно з піком у листопаді</strong> — найважливішим і найскладнішим періодом.</p>
+<h2 id="2.-%D0%A1%D1%85%D0%B5%D0%BC%D0%B0-%D0%B2%D0%B0%D0%BB%D1%96%D0%B4%D0%B0%D1%86%D1%96%D1%97-(Data-Leakage-&amp;-Split)">2. Схема валідації (Data Leakage &amp; Split)<a class="anchor-link" href="#2.-%D0%A1%D1%85%D0%B5%D0%BC%D0%B0-%D0%B2%D0%B0%D0%BB%D1%96%D0%B4%D0%B0%D1%86%D1%96%D1%97-(Data-Leakage-&amp;-Split)">¶</a></h2><h3 id="%D0%93%D0%BE%D1%80%D0%B8%D0%B7%D0%BE%D0%BD%D1%82-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F">Горизонт прогнозування<a class="anchor-link" href="#%D0%93%D0%BE%D1%80%D0%B8%D0%B7%D0%BE%D0%BD%D1%82-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F">¶</a></h3><p>H = 28 днів (4 тижні) — типовий цикл закупівлі/поповнення складу для постачальника подарункових товарів: прогноз має бути готовий заздалегідь на весь наступний місяць.</p>
+<h3 id="Rolling-origin-backtesting-(expanding-window)">Rolling-origin backtesting (expanding window)<a class="anchor-link" href="#Rolling-origin-backtesting-(expanding-window)">¶</a></h3><p>Випадковий <code>train_test_split</code> для часових рядів неприпустимий: модель «бачила б майбутнє». Натомість — 6 послідовних фолдів: навчаємось на всій історії до точки відсічення, прогнозуємо наступні 28 днів, зсуваємо точку на 28 днів. Тестові вікна покривають червень–грудень 2011, включно з піком у листопаді — найважливішим і найскладнішим періодом.</p>
 </div>
 </div>
 </div>
@@ -8705,7 +8418,7 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">H</span><span class="p">,</span> <span class="n">N_FOLDS</span> <span class="o">=</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">6</span>
-<span class="n">cutoffs</span> <span class="o">=</span> <span class="p">[</span><span class="n">END</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">H</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_FOLDS</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)]</span>   <span class="c1"># останній день train</span>
+<span class="n">cutoffs</span> <span class="o">=</span> <span class="p">[</span><span class="n">END</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">H</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_FOLDS</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)]</span>
 
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">cut</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cutoffs</span><span class="p">):</span>
@@ -8813,11 +8526,11 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="%D0%94%D0%B6%D0%B5%D1%80%D0%B5%D0%BB%D0%B0-data-leakage,-%D1%8F%D0%BA%D1%96-%D0%BC%D0%B8-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8E%D1%94%D0%BC%D0%BE">Джерела data leakage, які ми контролюємо<a class="anchor-link" href="#%D0%94%D0%B6%D0%B5%D1%80%D0%B5%D0%BB%D0%B0-data-leakage,-%D1%8F%D0%BA%D1%96-%D0%BC%D0%B8-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8E%D1%94%D0%BC%D0%BE">¶</a></h3><ol>
-<li><strong>Лагові ознаки.</strong> Прогноз робиться одразу на 28 днів уперед, тож ознака <code>lag_7</code> для 20-го дня горизонту ще невідома. Використовуємо лише лаги <strong>≥ H</strong> (28, 35, 42, 364) і ковзні статистики, побудовані на них → пряма (direct) стратегія без «підглядання».</li>
-<li><strong>Нормалізація / заповнення пропусків / підбір гіперпараметрів</strong> — лише на train-частині кожного фолду.</li>
-<li><strong>Календарні ознаки</strong> (день тижня, місяць, святковий період) — відомі заздалегідь, тому безпечні.</li>
-<li><strong>Очищення від скасувань — тонке місце.</strong> Ми видаляємо продаж, якщо <em>пізніше</em> його скасували, тобто трохи використовуємо інформацію з майбутнього. Це свідомий вибір: ціль — <em>чистий</em> попит, а не валові відвантаження. У продакшні ці скасування стали б відомі із затримкою; у бектесті вплив малий (пари здебільшого закриваються того ж дня).</li>
-<li><strong>Неповний останній день</strong> відкинули, щоб він не виглядав як обвал продажів.</li>
+<li>Лагові ознаки. Прогноз робиться одразу на 28 днів уперед, тож ознака <code>lag_7</code> для 20-го дня горизонту ще невідома. Використовуємо лише лаги ≥ H (28, 35, 42, 364) і ковзні статистики, побудовані на них → пряма (direct) стратегія без «підглядання».</li>
+<li>Нормалізація / заповнення пропусків / підбір гіперпараметрів — лише на train-частині кожного фолду.</li>
+<li>Календарні ознаки (день тижня, місяць, святковий період) — відомі заздалегідь, тому безпечні.</li>
+<li>Очищення від скасувань — тонке місце. Ми видаляємо продаж, якщо <em>пізніше</em> його скасували, тобто трохи використовуємо інформацію з майбутнього. Це свідомий вибір: ціль — <em>чистий</em> попит, а не валові відвантаження. У продакшні ці скасування стали б відомі із затримкою; у бектесті вплив малий (пари здебільшого закриваються того ж дня).</li>
+<li>Неповний останній день відкинули, щоб він не виглядав як обвал продажів.</li>
 </ol>
 </div>
 </div>
@@ -8843,7 +8556,6 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">is_closed</span><span class="p">(</span><span class="n">idx</span><span class="p">):</span>
-    <span class="c1"># Відомі заздалегідь неробочі дні: субота та різдвяна перерва</span>
     <span class="n">idx</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
     <span class="n">xmas</span> <span class="o">=</span> <span class="p">((</span><span class="n">idx</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="mi">12</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">idx</span><span class="o">.</span><span class="n">day</span> <span class="o">&gt;=</span> <span class="mi">23</span><span class="p">))</span> <span class="o">|</span> <span class="p">((</span><span class="n">idx</span><span class="o">.</span><span class="n">month</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">idx</span><span class="o">.</span><span class="n">day</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">))</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">idx</span><span class="o">.</span><span class="n">dayofweek</span> <span class="o">==</span> <span class="mi">5</span><span class="p">)</span> <span class="o">|</span> <span class="n">xmas</span>
@@ -8851,26 +8563,24 @@ a.anchor-link {
 <span class="k">def</span><span class="w"> </span><span class="nf">future_index</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">periods</span><span class="o">=</span><span class="n">h</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"D"</span><span class="p">)</span>
 
-<span class="c1"># --- Наївні бенчмарки ---</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">naive</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>                      <span class="c1"># останнє значення (якщо вчора була субота — це 0!)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">naive</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">h</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">naive_open</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>                 <span class="c1"># останнє значення робочого дня, нулі у вихідні</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">naive_open</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
     <span class="n">v</span> <span class="o">=</span> <span class="n">train</span><span class="p">[</span><span class="n">train</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">is_closed</span><span class="p">(</span><span class="n">future_index</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">)),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">snaive_week</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>                <span class="c1"># той самий день минулого тижня</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">snaive_week</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">7</span><span class="p">:]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">snaive_year</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>                <span class="c1"># той самий день тижня рік тому (364 дні)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">snaive_year</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">364</span><span class="p">:</span><span class="o">-</span><span class="mi">364</span> <span class="o">+</span> <span class="n">h</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">dow_mean_4w</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>                <span class="c1"># середнє того ж дня тижня за останні 4 тижні</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dow_mean_4w</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
     <span class="n">last</span> <span class="o">=</span> <span class="n">train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">28</span><span class="p">:]</span>
     <span class="n">prof</span> <span class="o">=</span> <span class="n">last</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">last</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">dayofweek</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">prof</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">future_index</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span><span class="o">.</span><span class="n">dayofweek</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
 
-<span class="c1"># --- Перші робочі моделі ---</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">holt_winters</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
     <span class="n">m</span> <span class="o">=</span> <span class="n">ExponentialSmoothing</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">trend</span><span class="o">=</span><span class="s2">"add"</span><span class="p">,</span> <span class="n">damped_trend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                              <span class="n">seasonal</span><span class="o">=</span><span class="s2">"add"</span><span class="p">,</span> <span class="n">seasonal_periods</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
@@ -8884,11 +8594,11 @@ a.anchor-link {
     <span class="n">X</span><span class="p">[</span><span class="s2">"doy"</span><span class="p">]</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">dayofyear</span>
     <span class="n">X</span><span class="p">[</span><span class="s2">"week"</span><span class="p">]</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">isocalendar</span><span class="p">()</span><span class="o">.</span><span class="n">week</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
     <span class="n">X</span><span class="p">[</span><span class="s2">"closed"</span><span class="p">]</span> <span class="o">=</span> <span class="n">is_closed</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">L</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">364</span><span class="p">):</span>                    <span class="c1"># тільки лаги ≥ H</span>
+    <span class="k">for</span> <span class="n">L</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">364</span><span class="p">):</span>
         <span class="n">X</span><span class="p">[</span><span class="sa">f</span><span class="s2">"lag_</span><span class="si">{</span><span class="n">L</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
     <span class="n">X</span><span class="p">[</span><span class="s2">"roll28_mean"</span><span class="p">]</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">28</span><span class="p">)</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">28</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="n">X</span><span class="p">[</span><span class="s2">"roll28_dow_mean"</span><span class="p">]</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">28</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">dayofweek</span><span class="p">)</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
-    <span class="n">X</span><span class="p">[</span><span class="s2">"lag_364_roll7"</span><span class="p">]</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">364</span> <span class="o">-</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>   <span class="c1"># згладжений «рік тому»</span>
+    <span class="n">X</span><span class="p">[</span><span class="s2">"lag_364_roll7"</span><span class="p">]</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">364</span> <span class="o">-</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">X</span>
 
 <span class="n">LGB_PARAMS</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">objective</span><span class="o">=</span><span class="s2">"l1"</span><span class="p">,</span> <span class="n">n_estimators</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">num_leaves</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
@@ -8922,12 +8632,12 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%B8">Метрики<a class="anchor-link" href="#%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%B8">¶</a></h3><ul>
-<li><strong>MAE</strong>, <strong>RMSE</strong> — в £/день; RMSE сильніше штрафує пропуски піків.</li>
-<li><strong>WAPE</strong> = Σ|y − ŷ| / Σy — головна бізнес-метрика: відносна похибка, стійка до нулів.</li>
-<li><strong>MASE</strong> — MAE, поділене на MAE сезонного наївного прогнозу (лаг 7) на train. MASE &lt; 1 → краще за наївний бенчмарк.</li>
-<li><strong>Bias</strong> = Σ(ŷ − y) / Σy — систематичне завищення (+) чи заниження (−); критично для закупівель.</li>
+<li>MAE, RMSE — в £/день; RMSE сильніше штрафує пропуски піків.</li>
+<li>WAPE = Σ|y − ŷ| / Σy — головна бізнес-метрика: відносна похибка, стійка до нулів.</li>
+<li>MASE — MAE, поділене на MAE сезонного наївного прогнозу (лаг 7) на train. MASE &lt; 1 → краще за наївний бенчмарк.</li>
+<li>Bias = Σ(ŷ − y) / Σy — систематичне завищення (+) чи заниження (−); критично для закупівель.</li>
 </ul>
-<p>⚠️ <strong>MAPE не використовуємо</strong>: щосуботи y = 0 → ділення на нуль.</p>
+<p>⚠️ MAPE не використовуємо: щосуботи y = 0 → ділення на нуль.</p>
 </div>
 </div>
 </div>
@@ -8942,7 +8652,7 @@ a.anchor-link {
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">metrics</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">train</span><span class="p">):</span>
     <span class="n">e</span> <span class="o">=</span> <span class="n">f</span> <span class="o">-</span> <span class="n">y</span>
     <span class="n">t</span> <span class="o">=</span> <span class="n">train</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">371</span><span class="p">:]</span>
-    <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">7</span><span class="p">:]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[:</span><span class="o">-</span><span class="mi">7</span><span class="p">]))</span>          <span class="c1"># MAE seasonal naive (лаг 7) на останньому році train</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">7</span><span class="p">:]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[:</span><span class="o">-</span><span class="mi">7</span><span class="p">]))</span>
     <span class="k">return</span> <span class="p">{</span><span class="s2">"MAE"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">e</span><span class="p">)),</span> <span class="s2">"RMSE"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">e</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)),</span>
             <span class="s2">"WAPE"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">y</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"MASE"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">e</span><span class="p">))</span> <span class="o">/</span> <span class="n">scale</span><span class="p">,</span>
             <span class="s2">"Bias"</span><span class="p">:</span> <span class="n">e</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">y</span><span class="o">.</span><span class="n">sum</span><span class="p">()}</span>
@@ -9397,7 +9107,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Результати бектесту (середнє за 6 фолдами, H = 28 днів):</strong></p>
+<p>Результати бектесту (середнє за 6 фолдами, H = 28 днів):</p>
 <table>
 <thead>
 <tr>
@@ -9409,9 +9119,9 @@ a.anchor-link {
 </thead>
 <tbody>
 <tr>
-<td><strong>LightGBM (direct)</strong></td>
-<td><strong>27.5%</strong></td>
-<td><strong>0.86</strong></td>
+<td>LightGBM (direct)</td>
+<td>27.5%</td>
+<td>0.86</td>
 <td>−8.2%</td>
 </tr>
 <tr>
@@ -9446,13 +9156,13 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<p><strong>Що з цього випливає:</strong></p>
+<p>Що з цього випливає:</p>
 <ul>
-<li><strong>Тижнева сезонність — обов'язкова.</strong> Просте врахування днів тижня зменшує WAPE з 74% (Naive) до 40% (Seasonal naive 7д).</li>
-<li><strong>Річна сезонність дає ще більше:</strong> «той самий день рік тому» (32%) кращий за «минулий тиждень» (40%), бо ловить осінній розгін продажів.</li>
-<li><strong>Перші робочі моделі перемагають усі бенчмарки:</strong> LightGBM (лаги ≥ 28 + календар) — WAPE 27.5%, MASE 0.86; Holt-Winters дуже близько (29.1%) і значно простіший. Перевага LightGBM найбільша у фолдах 4–6 (вересень–грудень), де допомагає <code>lag_364</code>.</li>
-<li><strong>Найважчі фолди — 2–3 (кінець липня – середина вересня)</strong>: початок сезонного зростання, якого не видно в останніх 28+ днях історії.</li>
-<li><strong>Усі моделі систематично занижують прогноз (Bias −6…−12%)</strong> — вони не встигають за зростанням 2011 року. Для закупівель це означає ризик дефіциту саме в пік.</li>
+<li>Тижнева сезонність — обов'язкова. Просте врахування днів тижня зменшує WAPE з 74% (Naive) до 40% (Seasonal naive 7д).</li>
+<li>Річна сезонність дає ще більше: «той самий день рік тому» (32%) кращий за «минулий тиждень» (40%), бо ловить осінній розгін продажів.</li>
+<li>Перші робочі моделі перемагають усі бенчмарки: LightGBM (лаги ≥ 28 + календар) — WAPE 27.5%, MASE 0.86; Holt-Winters дуже близько (29.1%) і значно простіший. Перевага LightGBM найбільша у фолдах 4–6 (вересень–грудень), де допомагає <code>lag_364</code>.</li>
+<li>Найважчі фолди — 2–3 (кінець липня – середина вересня): початок сезонного зростання, якого не видно в останніх 28+ днях історії.</li>
+<li>Усі моделі систематично занижують прогноз (Bias −6…−12%) — вони не встигають за зростанням 2011 року. Для закупівель це означає ризик дефіциту саме в пік.</li>
 <li>Денний шум (великі гуртові замовлення) обмежує точність: навіть найкраща модель помиляється на ~£8,5 тис./день (MAE).</li>
 </ul>
 </div>
@@ -9466,7 +9176,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h2 id="4.-%D0%90%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%D1%96%D1%8F-%D0%BF%D0%BE%D1%85%D0%B8%D0%B1%D0%BA%D0%B8:-%D0%B7%D0%B2%D1%96%D0%B4%D0%BA%D0%B8-%D0%B1%D0%B5%D1%80%D0%B5%D1%82%D1%8C%D1%81%D1%8F-27%25?">4. Анатомія похибки: звідки береться 27%?<a class="anchor-link" href="#4.-%D0%90%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%D1%96%D1%8F-%D0%BF%D0%BE%D1%85%D0%B8%D0%B1%D0%BA%D0%B8:-%D0%B7%D0%B2%D1%96%D0%B4%D0%BA%D0%B8-%D0%B1%D0%B5%D1%80%D0%B5%D1%82%D1%8C%D1%81%D1%8F-27%25?">¶</a></h2><p>Перш ніж тюнити модель, ми поставили інше питання: <strong>яка частина похибки взагалі прибирається?</strong>
+<h2 id="4.-%D0%90%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%D1%96%D1%8F-%D0%BF%D0%BE%D1%85%D0%B8%D0%B1%D0%BA%D0%B8:-%D0%B7%D0%B2%D1%96%D0%B4%D0%BA%D0%B8-%D0%B1%D0%B5%D1%80%D0%B5%D1%82%D1%8C%D1%81%D1%8F-27%25?">4. Анатомія похибки: звідки береться 27%?<a class="anchor-link" href="#4.-%D0%90%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%D1%96%D1%8F-%D0%BF%D0%BE%D1%85%D0%B8%D0%B1%D0%BA%D0%B8:-%D0%B7%D0%B2%D1%96%D0%B4%D0%BA%D0%B8-%D0%B1%D0%B5%D1%80%D0%B5%D1%82%D1%8C%D1%81%D1%8F-27%25?">¶</a></h2><p>Перш ніж тюнити модель, ми поставили інше питання: яка частина похибки взагалі прибирається?
 Денна виручка = (кількість замовлень) × (розмір замовлення). Це B2B-магазин: поруч з тисячами дрібних замовлень
 бувають гуртові на десятки тисяч фунтів. Подивимось, хто створює шум.</p>
 </div>
@@ -9610,9 +9320,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.1-%D0%95%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82-%D0%B7-%C2%AB%D0%BE%D1%80%D0%B0%D0%BA%D1%83%D0%BB%D0%BE%D0%BC%C2%BB">4.1 Експеримент з «оракулом»<a class="anchor-link" href="#4.1-%D0%95%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82-%D0%B7-%C2%AB%D0%BE%D1%80%D0%B0%D0%BA%D1%83%D0%BB%D0%BE%D0%BC%C2%BB">¶</a></h3><p>Дамо уявній моделі інформацію, якої не має ніхто: <strong>точну кількість замовлень кожного дня</strong> в тестовому періоді.
+<h3 id="4.1-%D0%95%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82-%D0%B7-%C2%AB%D0%BE%D1%80%D0%B0%D0%BA%D1%83%D0%BB%D0%BE%D0%BC%C2%BB">4.1 Експеримент з «оракулом»<a class="anchor-link" href="#4.1-%D0%95%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82-%D0%B7-%C2%AB%D0%BE%D1%80%D0%B0%D0%BA%D1%83%D0%BB%D0%BE%D0%BC%C2%BB">¶</a></h3><p>Дамо уявній моделі інформацію, якої не має ніхто: точну кількість замовлень кожного дня в тестовому періоді.
 Розмір замовлення вона бере як середній чек за останні 91 день до точки прогнозу. Похибка такого оракула — це оцінка
-<strong>шуму, який створює лише випадковий розмір замовлень</strong>; жодна модель на агрегованих даних не зможе його прибрати.
+шуму, який створює лише випадковий розмір замовлень; жодна модель на агрегованих даних не зможе його прибрати.
 Порівнюємо з LightGBM на тих самих 6 фолдах і на трьох рівнях агрегації прогнозу.</p>
 </div>
 </div>
@@ -9630,7 +9340,7 @@ a.anchor-link {
 <span class="n">bt</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">cut</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cutoffs</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">preds</span><span class="p">[(</span><span class="n">best</span><span class="p">,</span> <span class="n">k</span><span class="p">)]</span>
-    <span class="n">basket</span> <span class="o">=</span> <span class="n">inv</span><span class="p">[(</span><span class="n">inv</span><span class="o">.</span><span class="n">d</span> <span class="o">&gt;</span> <span class="n">cut</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">91</span><span class="p">))</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">inv</span><span class="o">.</span><span class="n">d</span> <span class="o">&lt;=</span> <span class="n">cut</span><span class="p">)]</span><span class="o">.</span><span class="n">rev</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>   <span class="c1"># відомо на момент прогнозу</span>
+    <span class="n">basket</span> <span class="o">=</span> <span class="n">inv</span><span class="p">[(</span><span class="n">inv</span><span class="o">.</span><span class="n">d</span> <span class="o">&gt;</span> <span class="n">cut</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">91</span><span class="p">))</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">inv</span><span class="o">.</span><span class="n">d</span> <span class="o">&lt;=</span> <span class="n">cut</span><span class="p">)]</span><span class="o">.</span><span class="n">rev</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="n">bt</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">daily</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">index</span><span class="p">],</span> <span class="n">best</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span>
                             <span class="s2">"Оракул (знає к-сть замовлень)"</span><span class="p">:</span> <span class="n">n_orders</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">index</span><span class="p">]</span> <span class="o">*</span> <span class="n">basket</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">:</span> <span class="n">k</span><span class="p">}))</span>
 <span class="n">bt</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">bt</span><span class="p">)</span>
@@ -9693,14 +9403,14 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Що з цього випливає:</strong></p>
+<p>Що з цього випливає:</p>
 <ul>
-<li><strong>2.9% замовлень (&gt; £2 000) дають 27% виручки</strong>, а без них денна дисперсія падає на 71%. Шум денного ряду створюють гуртовики.</li>
-<li>Оракул, який знає точну кількість замовлень кожного дня, все одно має денний WAPE <strong>22.9%</strong> проти 25.9% у LightGBM.
+<li>2.9% замовлень (&gt; £2 000) дають 27% виручки, а без них денна дисперсія падає на 71%. Шум денного ряду створюють гуртовики.</li>
+<li>Оракул, який знає точну кількість замовлень кожного дня, все одно має денний WAPE 22.9% проти 25.9% у LightGBM.
 Отже ≈ 88% денної похибки — випадковий розмір замовлення, який з агрегованого ряду передбачити не можна.
 Тюнінг гіперпараметрів (наш «наступний крок» з першого етапу) виграв би щонайбільше ~3 п.п., тому ми від нього свідомо відмовились.</li>
-<li>Похибка швидко падає з агрегацією: <strong>25.9% (день) → 14.3% (тиждень) → 8.7% (28 днів)</strong>. Закупівлі плануються на 4 тижні,
-тож далі порівнюємо моделі за <strong>28-денною сумою</strong>, а не за денним WAPE.</li>
+<li>Похибка швидко падає з агрегацією: 25.9% (день) → 14.3% (тиждень) → 8.7% (28 днів). Закупівлі плануються на 4 тижні,
+тож далі порівнюємо моделі за 28-денною сумою, а не за денним WAPE.</li>
 <li>Щоб покращити прогноз, потрібна нова <em>інформація</em>, а не складніша модель на тому самому ряді. Таку інформацію дають клієнти.</li>
 </ul>
 </div>
@@ -9714,22 +9424,22 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h2 id="5.-%D0%9F%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7-%C2%AB%D0%B2%D1%96%D0%B4-%D0%BA%D0%BB%D1%96%D1%94%D0%BD%D1%82%D1%96%D0%B2%C2%BB-(bottom-up)">5. Прогноз «від клієнтів» (bottom-up)<a class="anchor-link" href="#5.-%D0%9F%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7-%C2%AB%D0%B2%D1%96%D0%B4-%D0%BA%D0%BB%D1%96%D1%94%D0%BD%D1%82%D1%96%D0%B2%C2%BB-(bottom-up)">¶</a></h2><p><strong>Ідея.</strong> Агрегований ряд забуває, <em>хто</em> купує. Але на момент прогнозу ми знаємо про кожного з ~5 800 клієнтів:
+<h2 id="5.-%D0%9F%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7-%C2%AB%D0%B2%D1%96%D0%B4-%D0%BA%D0%BB%D1%96%D1%94%D0%BD%D1%82%D1%96%D0%B2%C2%BB-(bottom-up)">5. Прогноз «від клієнтів» (bottom-up)<a class="anchor-link" href="#5.-%D0%9F%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7-%C2%AB%D0%B2%D1%96%D0%B4-%D0%BA%D0%BB%D1%96%D1%94%D0%BD%D1%82%D1%96%D0%B2%C2%BB-(bottom-up)">¶</a></h2><p>Ідея. Агрегований ряд забуває, <em>хто</em> купує. Але на момент прогнозу ми знаємо про кожного з ~5 800 клієнтів:
 коли він купував востаннє, як часто зазвичай купує, скільки витрачає, що робив рік тому в цей же сезон.
 Гуртовий клієнт, що замовляє раз на 30 днів і востаннє замовляв 27 днів тому, — майже гарантована виручка
 в найближчому вікні; лаги ≥ 28 агрегованої моделі цього не бачать.</p>
-<p><strong>Модель.</strong></p>
+<p>Модель.</p>
 <ol>
 <li>Щотижневі «знімки» бази клієнтів: для кожного клієнта ознаки станом на дату <em>s</em> (давність, частота, середній чек,
 активність за 28/91 днів, активність рік тому у вікні прогнозу, країна, місяць).</li>
-<li>Ціль — виручка клієнта за наступні 28 днів. Для більшості клієнтів це 0, тому LightGBM з <strong>Tweedie</strong>-функцією втрат
+<li>Ціль — виручка клієнта за наступні 28 днів. Для більшості клієнтів це 0, тому LightGBM з Tweedie-функцією втрат
 (суміш «нуль або позитивна сума»).</li>
 <li>Прогноз компанії = сума прогнозів по клієнтах + окрема компонента «нові клієнти і гості»
 (виручка тих, кого ще немає в базі: той самий період рік тому × поточний темп росту).</li>
 </ol>
-<p><strong>Валідація.</strong> Знімок <em>s</em> потрапляє в train, лише якщо його 28-денне вікно цілі закінчилось до точки прогнозу — витоку немає.
-Оскільки рішення про закупівлю приймаються на 4 тижні, тут порівнюємо <strong>суму за 28 днів</strong>. Щоб оцінка була стійкішою,
-беремо не 6, а <strong>21 точку прогнозу</strong> (щотижня, червень–листопад 2011).</p>
+<p>Валідація. Знімок <em>s</em> потрапляє в train, лише якщо його 28-денне вікно цілі закінчилось до точки прогнозу — витоку немає.
+Оскільки рішення про закупівлю приймаються на 4 тижні, тут порівнюємо суму за 28 днів. Щоб оцінка була стійкішою,
+беремо не 6, а 21 точку прогнозу (щотижня, червень–листопад 2011).</p>
 </div>
 </div>
 </div>
@@ -9743,7 +9453,7 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">D</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span>
 <span class="n">known</span> <span class="o">=</span> <span class="n">inv</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"cust"</span><span class="p">])</span>
-<span class="n">cd</span> <span class="o">=</span> <span class="n">known</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"cust"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">])</span><span class="o">.</span><span class="n">rev</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>           <span class="c1"># одна «покупка» = клієнт × день</span>
+<span class="n">cd</span> <span class="o">=</span> <span class="n">known</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"cust"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">])</span><span class="o">.</span><span class="n">rev</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 <span class="n">cust_uk</span> <span class="o">=</span> <span class="n">known</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"cust"</span><span class="p">)</span><span class="o">.</span><span class="n">country</span><span class="o">.</span><span class="n">first</span><span class="p">()</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"United Kingdom"</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">customer_snapshot</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
@@ -9751,8 +9461,8 @@ a.anchor-link {
     <span class="n">f</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"n"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">size</span><span class="p">(),</span> <span class="s2">"rev"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">rev</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"max_basket"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">rev</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span>
                       <span class="s2">"recency"</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">max</span><span class="p">())</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">days</span><span class="p">,</span> <span class="s2">"tenure"</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">min</span><span class="p">())</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">days</span><span class="p">})</span>
     <span class="n">f</span><span class="p">[</span><span class="s2">"avg_basket"</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">rev</span> <span class="o">/</span> <span class="n">f</span><span class="o">.</span><span class="n">n</span>
-    <span class="n">f</span><span class="p">[</span><span class="s2">"interval"</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">tenure</span> <span class="o">/</span> <span class="n">f</span><span class="o">.</span><span class="n">n</span>                                    <span class="c1"># типовий інтервал між покупками</span>
-    <span class="n">f</span><span class="p">[</span><span class="s2">"recency_vs_interval"</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">recency</span> <span class="o">/</span> <span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">interval</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>           <span class="c1"># «чи не пора йому купувати?»</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">"interval"</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">tenure</span> <span class="o">/</span> <span class="n">f</span><span class="o">.</span><span class="n">n</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">"recency_vs_interval"</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">recency</span> <span class="o">/</span> <span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">interval</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">nm</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="s2">"last28"</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="s2">"last91"</span><span class="p">),</span> <span class="p">(</span><span class="mi">336</span><span class="p">,</span> <span class="mi">364</span><span class="p">,</span> <span class="s2">"ly_window"</span><span class="p">),</span> <span class="p">(</span><span class="mi">308</span><span class="p">,</span> <span class="mi">336</span><span class="p">,</span> <span class="s2">"ly_next"</span><span class="p">)]:</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">h</span><span class="p">[(</span><span class="n">h</span><span class="o">.</span><span class="n">d</span> <span class="o">&gt;</span> <span class="n">s</span> <span class="o">-</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">b</span><span class="p">))</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">d</span> <span class="o">&lt;=</span> <span class="n">s</span> <span class="o">-</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">a</span><span class="p">))]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"cust"</span><span class="p">)</span><span class="o">.</span><span class="n">rev</span>
         <span class="n">f</span><span class="p">[</span><span class="n">nm</span> <span class="o">+</span> <span class="s2">"_rev"</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="n">nm</span> <span class="o">+</span> <span class="s2">"_n"</span><span class="p">]</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">w</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
@@ -9764,7 +9474,7 @@ a.anchor-link {
 <span class="k">def</span><span class="w"> </span><span class="nf">customer_target</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">cd</span><span class="p">[(</span><span class="n">cd</span><span class="o">.</span><span class="n">d</span> <span class="o">&gt;</span> <span class="n">s</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">cd</span><span class="o">.</span><span class="n">d</span> <span class="o">&lt;=</span> <span class="n">s</span> <span class="o">+</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">H</span><span class="p">))]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"cust"</span><span class="p">)</span><span class="o">.</span><span class="n">rev</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">newcomers_rev</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>                                              <span class="c1"># виручка тих, кого на дату a ще не було в базі</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">newcomers_rev</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
     <span class="n">w</span> <span class="o">=</span> <span class="n">inv</span><span class="p">[(</span><span class="n">inv</span><span class="o">.</span><span class="n">d</span> <span class="o">&gt;</span> <span class="n">a</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">inv</span><span class="o">.</span><span class="n">d</span> <span class="o">&lt;=</span> <span class="n">b</span><span class="p">)]</span>
     <span class="k">return</span> <span class="n">w</span><span class="p">[</span><span class="o">~</span><span class="n">w</span><span class="o">.</span><span class="n">cust</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cd</span><span class="p">[</span><span class="n">cd</span><span class="o">.</span><span class="n">d</span> <span class="o">&lt;=</span> <span class="n">a</span><span class="p">]</span><span class="o">.</span><span class="n">cust</span><span class="o">.</span><span class="n">unique</span><span class="p">())]</span><span class="o">.</span><span class="n">rev</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 
@@ -9805,28 +9515,24 @@ a.anchor-link {
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 <span class="n">N_SIM</span> <span class="o">=</span> <span class="mi">4000</span>
 <span class="n">rows</span><span class="p">,</span> <span class="n">sims</span><span class="p">,</span> <span class="n">lgb_total</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{},</span> <span class="p">[]</span>
-<span class="n">all_origins</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2011-01-06"</span><span class="p">,</span> <span class="n">origins</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"7D"</span><span class="p">)</span>    <span class="c1"># ранні точки — лише для калібрування інтервалів (розд. 6)</span>
+<span class="n">all_origins</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2011-01-06"</span><span class="p">,</span> <span class="n">origins</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"7D"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">all_origins</span><span class="p">:</span>
     <span class="n">tr</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">snaps</span> <span class="k">if</span> <span class="n">s</span> <span class="o">+</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">H</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">o</span><span class="p">]</span>
     <span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">SNAP</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">tr</span><span class="p">])[</span><span class="n">CF</span><span class="p">];</span> <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">TGT</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">tr</span><span class="p">])</span>
     <span class="n">Xo</span> <span class="o">=</span> <span class="n">SNAP</span><span class="p">[</span><span class="n">o</span><span class="p">][</span><span class="n">CF</span><span class="p">]</span>
 
-    <span class="c1"># (а) точковий: Tweedie на виручку клієнта за 28 днів</span>
     <span class="n">tweedie</span> <span class="o">=</span> <span class="n">lgb</span><span class="o">.</span><span class="n">LGBMRegressor</span><span class="p">(</span><span class="n">objective</span><span class="o">=</span><span class="s2">"tweedie"</span><span class="p">,</span> <span class="n">tweedie_variance_power</span><span class="o">=</span><span class="mf">1.3</span><span class="p">,</span> <span class="o">**</span><span class="n">CUST_PARAMS</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-    <span class="c1"># (б) для розподілу: P(купить) × лог-нормальна сума покупки</span>
     <span class="n">clf</span> <span class="o">=</span> <span class="n">lgb</span><span class="o">.</span><span class="n">LGBMClassifier</span><span class="p">(</span><span class="o">**</span><span class="n">CUST_PARAMS</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
     <span class="n">pos</span> <span class="o">=</span> <span class="n">y</span> <span class="o">&gt;</span> <span class="mi">0</span>
     <span class="n">amount</span> <span class="o">=</span> <span class="n">lgb</span><span class="o">.</span><span class="n">LGBMRegressor</span><span class="p">(</span><span class="o">**</span><span class="n">CUST_PARAMS</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">pos</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">pos</span><span class="p">]))</span>
     <span class="n">sigma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">pos</span><span class="p">])</span> <span class="o">-</span> <span class="n">amount</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">pos</span><span class="p">]))</span>
 
-    <span class="c1"># нові клієнти та гості: те саме вікно рік тому × темп росту за останні 91 день</span>
     <span class="n">growth</span> <span class="o">=</span> <span class="n">newcomers_rev</span><span class="p">(</span><span class="n">o</span> <span class="o">-</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">91</span><span class="p">),</span> <span class="n">o</span><span class="p">)</span> <span class="o">/</span> <span class="n">newcomers_rev</span><span class="p">(</span><span class="n">o</span> <span class="o">-</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">91</span> <span class="o">+</span> <span class="mi">364</span><span class="p">),</span> <span class="n">o</span> <span class="o">-</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">364</span><span class="p">))</span>
     <span class="n">newcomers</span> <span class="o">=</span> <span class="n">newcomers_rev</span><span class="p">(</span><span class="n">o</span> <span class="o">-</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">364</span><span class="p">),</span> <span class="n">o</span> <span class="o">-</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">364</span> <span class="o">-</span> <span class="n">H</span><span class="p">))</span> <span class="o">*</span> <span class="n">growth</span>
 
     <span class="n">p_buy</span><span class="p">,</span> <span class="n">mu</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">Xo</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">amount</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xo</span><span class="p">)</span>
     <span class="n">buys</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">N_SIM</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">Xo</span><span class="p">)))</span> <span class="o">&lt;</span> <span class="n">p_buy</span>
     <span class="n">spend</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mu</span> <span class="o">+</span> <span class="n">sigma</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">N_SIM</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">Xo</span><span class="p">))))</span>
-    <span class="c1"># shortcut: розкид компоненти «нові клієнти» (σ = 0.25) заданий вручну; спільний шок у розд. 6 частково його компенсує</span>
     <span class="n">sims</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">buys</span> <span class="o">*</span> <span class="n">spend</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">newcomers</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">lognormal</span><span class="p">(</span><span class="o">-</span><span class="mf">0.25</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">N_SIM</span><span class="p">)</span>
 
     <span class="n">train_d</span> <span class="o">=</span> <span class="n">daily</span><span class="o">.</span><span class="n">loc</span><span class="p">[:</span><span class="n">o</span><span class="p">]</span>
@@ -9950,7 +9656,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="5.1-%D0%A7%D0%B8-%D0%B7%D0%BD%D0%B0%D1%87%D1%83%D1%89%D1%96-%D1%86%D1%96-%D1%80%D1%96%D0%B7%D0%BD%D0%B8%D1%86%D1%96?">5.1 Чи значущі ці різниці?<a class="anchor-link" href="#5.1-%D0%A7%D0%B8-%D0%B7%D0%BD%D0%B0%D1%87%D1%83%D1%89%D1%96-%D1%86%D1%96-%D1%80%D1%96%D0%B7%D0%BD%D0%B8%D1%86%D1%96?">¶</a></h3><p>21 точка прогнозу з вікнами, що перекриваються (сусідні 28-денні вікна мають спільні 21 день), — це не 21 незалежне спостереження.
-Тому використовуємо <strong>тест Diebold–Mariano</strong> з поправкою Harvey–Leybourne–Newbold і HAC-дисперсією (Newey–West, лаг 3),
+Тому використовуємо тест Diebold–Mariano з поправкою Harvey–Leybourne–Newbold і HAC-дисперсією (Newey–West, лаг 3),
 а для bias — t-тест середньої похибки з тією ж HAC-дисперсією.</p>
 </div>
 </div>
@@ -9965,17 +9671,17 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">hac_var</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>                       <span class="c1"># Newey–West: враховує автокореляцію сусідніх вікон</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">hac_var</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
     <span class="n">n</span><span class="p">,</span> <span class="n">xc</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">x</span> <span class="o">-</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="n">xc</span> <span class="o">@</span> <span class="n">xc</span> <span class="o">/</span> <span class="n">n</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">xc</span><span class="p">[</span><span class="n">k</span><span class="p">:]</span> <span class="o">@</span> <span class="n">xc</span><span class="p">[:</span><span class="o">-</span><span class="n">k</span><span class="p">]</span> <span class="o">/</span> <span class="n">n</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">lags</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">k</span> <span class="o">/</span> <span class="p">(</span><span class="n">lags</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="n">g</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">lags</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)))</span> <span class="o">/</span> <span class="n">n</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">dm_test</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e2</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>                     <span class="c1"># H0: однакова середня |похибка|</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dm_test</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e2</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
     <span class="n">d</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">e1</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">e2</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">e1</span><span class="p">)</span>
     <span class="n">stat</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">hac_var</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">h</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">h</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="p">(</span><span class="n">h</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
     <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">stat</span><span class="p">),</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">bias_test</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>                             <span class="c1"># H0: середня похибка = 0</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">bias_test</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
     <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">hac_var</span><span class="p">(</span><span class="n">e</span><span class="p">))),</span> <span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
 
 <span class="n">ours</span> <span class="o">=</span> <span class="s2">"Від клієнтів (Tweedie)"</span>
@@ -10051,18 +9757,18 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Що з цього випливає:</strong></p>
+<p>Що з цього випливає:</p>
 <ul>
-<li>Клієнтська модель має найменшу похибку 28-денної суми (<strong>MAPE 8.7%</strong> проти 11.6% у LightGBM і 9.2% у «як рік тому») і,
-головне, <strong>bias −0.4% замість −7…−10%</strong>. Систематичне заниження, яке ми фіксували на першому етапі, зникло: модель бачить,
+<li>Клієнтська модель має найменшу похибку 28-денної суми (MAPE 8.7% проти 11.6% у LightGBM і 9.2% у «як рік тому») і,
+головне, bias −0.4% замість −7…−10%. Систематичне заниження, яке ми фіксували на першому етапі, зникло: модель бачить,
 що база активних клієнтів у 2011 році більша, ніж рік тому, а лаги агрегованого ряду цього не помічають.</li>
 <li>Слабке місце — різкий листопадовий розгін (до −13% у останніх точках): Tweedie-модель консервативна щодо нових піків.</li>
 <li>Ансамбль з LightGBM не допоміг (9.4%): на 21 точці помилки двох моделей виявились більш схожими, ніж здавалося на 6 фолдах.</li>
 <li>Найважливіші ознаки — загальна цінність клієнта і його виручка за останні 91 день, далі сезон.</li>
-<li><strong>Статистика (розд. 5.1):</strong> систематичне заниження LightGBM (p = 0.002) і «як рік тому» (p = 0.016) значуще, а bias клієнтської
+<li>Статистика (розд. 5.1): систематичне заниження LightGBM (p = 0.002) і «як рік тому» (p = 0.016) значуще, а bias клієнтської
 моделі від нуля не відрізняється (p = 0.89). Перевага в MAPE значуща лише над Holt-Winters (p = 0.01); над LightGBM і
-сезонним naive різниця в межах шуму. <strong>Чесний підсумок: модель «від клієнтів» не точніша значуще, але вона єдина без
-систематичного заниження.</strong></li>
+сезонним naive різниця в межах шуму. Чесний підсумок: модель «від клієнтів» не точніша значуще, але вона єдина без
+систематичного заниження.</li>
 <li>Що не спрацювало: ми додавали ознаку «сезонного розгону» (як торік змінилась виручка компанії на наступні 28 днів).
 Bias погіршився до −17%, бо модель переносила сплеск 2010 року на 2011-й. Від ознаки відмовились.</li>
 </ul>
@@ -10077,13 +9783,13 @@ Bias погіршився до −17%, бо модель переносила с
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h2 id="6.-%D0%86%D0%BC%D0%BE%D0%B2%D1%96%D1%80%D0%BD%D1%96%D1%81%D0%BD%D0%B8%D0%B9-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7-%D1%96-%D1%80%D0%B8%D0%B7%D0%B8%D0%BA-%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D1%86%D1%96%D1%97">6. Імовірнісний прогноз і ризик концентрації<a class="anchor-link" href="#6.-%D0%86%D0%BC%D0%BE%D0%B2%D1%96%D1%80%D0%BD%D1%96%D1%81%D0%BD%D0%B8%D0%B9-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7-%D1%96-%D1%80%D0%B8%D0%B7%D0%B8%D0%BA-%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D1%86%D1%96%D1%97">¶</a></h2><p>Клієнтська модель дає не лише очікування, а й <strong>розподіл</strong>: для кожного клієнта симулюємо «купить / не купить»
+<h2 id="6.-%D0%86%D0%BC%D0%BE%D0%B2%D1%96%D1%80%D0%BD%D1%96%D1%81%D0%BD%D0%B8%D0%B9-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7-%D1%96-%D1%80%D0%B8%D0%B7%D0%B8%D0%BA-%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D1%86%D1%96%D1%97">6. Імовірнісний прогноз і ризик концентрації<a class="anchor-link" href="#6.-%D0%86%D0%BC%D0%BE%D0%B2%D1%96%D1%80%D0%BD%D1%96%D1%81%D0%BD%D0%B8%D0%B9-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7-%D1%96-%D1%80%D0%B8%D0%B7%D0%B8%D0%BA-%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D1%86%D1%96%D1%97">¶</a></h2><p>Клієнтська модель дає не лише очікування, а й розподіл: для кожного клієнта симулюємо «купить / не купить»
 (ймовірність з класифікатора) і суму покупки (лог-нормальна навколо прогнозу регресора), складаємо 4 000 сценаріїв.
 Так у розподіл природно потрапляє ризик того, що конкретний великий гуртовик <em>не</em> прийде цього місяця.</p>
-<p><strong>Але клієнти не незалежні.</strong> Перша версія симуляції була надто впевненою. Причина — спільний для всіх шок
+<p>Але клієнти не незалежні. Перша версія симуляції була надто впевненою. Причина — спільний для всіх шок
 (загальний рівень ринку, сезон раніше/пізніше), якого незалежні симуляції не бачать. Розкладаємо невизначеність:</p>
 <p>$$\sigma^2_{\text{загальна}} \approx \sigma^2_{\text{клієнти}} + \sigma^2_{\text{спільний шок}},$$</p>
-<p>де $\sigma^2_{\text{клієнти}}$ дає симуляція, а $\sigma^2_{\text{спільний шок}}$ оцінюємо <strong>онлайн</strong> з log-похибок 10 останніх прогнозів,
+<p>де $\sigma^2_{\text{клієнти}}$ дає симуляція, а $\sigma^2_{\text{спільний шок}}$ оцінюємо онлайн з log-похибок 10 останніх прогнозів,
 чиє 28-денне вікно вже закрилось на момент прогнозу (без витоку). Для цього модель додатково
 прогнозує щотижня з січня 2011 — ці точки використовуються лише для калібрування. Для порівняння — простий конформний інтервал
 навколо агрегованого LightGBM (квантилі минулих відношень факт/прогноз).</p>
@@ -10110,7 +9816,7 @@ Bias погіршився до −17%, бо модель переносила с
 
 <span class="n">interval_rows</span><span class="p">,</span> <span class="n">final_q</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">origins</span><span class="p">:</span>
-    <span class="n">past</span> <span class="o">=</span> <span class="n">hist</span><span class="p">[</span><span class="n">hist</span><span class="o">.</span><span class="n">index</span> <span class="o">&lt;=</span> <span class="n">o</span> <span class="o">-</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">H</span><span class="p">)]</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>                 <span class="c1"># 10 останніх вікон, що вже закрились (~2,5 міс.)</span>
+    <span class="n">past</span> <span class="o">=</span> <span class="n">hist</span><span class="p">[</span><span class="n">hist</span><span class="o">.</span><span class="n">index</span> <span class="o">&lt;=</span> <span class="n">o</span> <span class="o">-</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">H</span><span class="p">)]</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
     <span class="n">s2_common</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="p">(</span><span class="n">past</span><span class="o">.</span><span class="n">log_err</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="p">(</span><span class="n">past</span><span class="o">.</span><span class="n">sd_idio</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
     <span class="n">shock</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="o">-</span><span class="n">s2_common</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s2_common</span><span class="p">),</span> <span class="n">N_SIM</span><span class="p">))</span>
     <span class="n">variants</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Симуляція клієнтів (незалежні)"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">sims</span><span class="p">[</span><span class="n">o</span><span class="p">],</span> <span class="n">LEVELS</span><span class="p">),</span>
@@ -10238,7 +9944,7 @@ Bias погіршився до −17%, бо модель переносила с
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="6.1-%D0%A5%D1%82%D0%BE-%D1%80%D0%BE%D0%B1%D0%B8%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7:-%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA-%D0%B4%D0%BB%D1%8F-%D0%B2%D1%96%D0%B4%D0%B4%D1%96%D0%BB%D1%83-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D1%96%D0%B2">6.1 Хто робить прогноз: список для відділу продажів<a class="anchor-link" href="#6.1-%D0%A5%D1%82%D0%BE-%D1%80%D0%BE%D0%B1%D0%B8%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7:-%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA-%D0%B4%D0%BB%D1%8F-%D0%B2%D1%96%D0%B4%D0%B4%D1%96%D0%BB%D1%83-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D1%96%D0%B2">¶</a></h3><p>Побічний продукт клієнтської моделі — пояснення прогнозу через конкретних клієнтів. Для останньої точки прогнозу:
-клієнти з найбільшим внеском в очікувану виручку і в її <strong>невизначеність</strong> (дисперсія Бернуллі × сума).</p>
+клієнти з найбільшим внеском в очікувану виручку і в її невизначеність (дисперсія Бернуллі × сума).</p>
 </div>
 </div>
 </div>
@@ -10397,14 +10103,14 @@ Bias погіршився до −17%, бо модель переносила с
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Що з цього випливає:</strong></p>
+<p>Що з цього випливає:</p>
 <ul>
-<li>Незалежна симуляція клієнтів дає надто вузькі інтервали: <strong>48% покриття замість 80%</strong>. Це окремий результат:
+<li>Незалежна симуляція клієнтів дає надто вузькі інтервали: 48% покриття замість 80%. Це окремий результат:
 клієнти купують <em>не незалежно</em>, бо на всіх діє спільний шок (сезон, ринок).</li>
-<li>Після додавання спільного шоку покриття <strong>81% / 86%</strong> (номінал 80% / 90%), а середня pinball-втрата нижча, ніж у конформного
+<li>Після додавання спільного шоку покриття 81% / 86% (номінал 80% / 90%), а середня pinball-втрата нижча, ніж у конформного
 інтервалу навколо LightGBM (£22.9k проти £29.4k).</li>
-<li>Розклад невизначеності: <strong>44% дає те, хто з клієнтів прийде, 56% дає спільний шок.</strong></li>
-<li>Концентрація ризику: топ-20 клієнтів — це 20% очікуваної виручки, але <strong>56% клієнтської частини невизначеності</strong>.
+<li>Розклад невизначеності: 44% дає те, хто з клієнтів прийде, 56% дає спільний шок.</li>
+<li>Концентрація ризику: топ-20 клієнтів — це 20% очікуваної виручки, але 56% клієнтської частини невизначеності.
 Таблиця вище — готовий список для акаунт-менеджерів: дзвінок цим клієнтам знімає більше невизначеності, ніж будь-яке
 покращення моделі.</li>
 </ul>
@@ -10419,20 +10125,20 @@ Bias погіршився до −17%, бо модель переносила с
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h2 id="7.-%D0%92%D1%96%D0%B4-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83-%D0%B4%D0%BE-%D1%80%D1%96%D1%88%D0%B5%D0%BD%D0%BD%D1%8F:-%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D1%96%D0%B2%D0%BB%D1%96-%D0%B2-%C2%A3,-%D0%B0-%D0%BD%D0%B5-%D1%83-WAPE">7. Від прогнозу до рішення: закупівлі в £, а не у WAPE<a class="anchor-link" href="#7.-%D0%92%D1%96%D0%B4-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83-%D0%B4%D0%BE-%D1%80%D1%96%D1%88%D0%B5%D0%BD%D0%BD%D1%8F:-%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D1%96%D0%B2%D0%BB%D1%96-%D0%B2-%C2%A3,-%D0%B0-%D0%BD%D0%B5-%D1%83-WAPE">¶</a></h2><p>Повертаємось до newsvendor-постановки з першого етапу, тепер — на рівні <strong>товарів</strong> (топ-100 SKU за виручкою 2010 року,
+<h2 id="7.-%D0%92%D1%96%D0%B4-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83-%D0%B4%D0%BE-%D1%80%D1%96%D1%88%D0%B5%D0%BD%D0%BD%D1%8F:-%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D1%96%D0%B2%D0%BB%D1%96-%D0%B2-%C2%A3,-%D0%B0-%D0%BD%D0%B5-%D1%83-WAPE">7. Від прогнозу до рішення: закупівлі в £, а не у WAPE<a class="anchor-link" href="#7.-%D0%92%D1%96%D0%B4-%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%D1%83-%D0%B4%D0%BE-%D1%80%D1%96%D1%88%D0%B5%D0%BD%D0%BD%D1%8F:-%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D1%96%D0%B2%D0%BB%D1%96-%D0%B2-%C2%A3,-%D0%B0-%D0%BD%D0%B5-%D1%83-WAPE">¶</a></h2><p>Повертаємось до newsvendor-постановки з першого етапу, тепер — на рівні товарів (топ-100 SKU за виручкою 2010 року,
 кількість штук за 28 днів).</p>
 <p>$$
 \min_{q_i\ge 0}\; \sum_i \mathbb{E}\big[h_i (q_i-D_i)^+ + p_i (D_i-q_i)^+\big]
 \quad\text{s.t.}\quad \sum_i c_i q_i \le B
 $$</p>
-<p><strong>Сценарні економічні параметри</strong> (реальних витрат у даних немає): закупівельна ціна $c_i = 50\%$ медіанної ціни продажу,
+<p>Сценарні економічні параметри (реальних витрат у даних немає): закупівельна ціна $c_i = 50\%$ медіанної ціни продажу,
 втрачена маржа при дефіциті $p_i$ = ціна − $c_i$, вартість надлишку $h_i = 30\%\cdot c_i$ (зберігання + ризик уцінки сезонного
-подарункового товару за 4 тижні). Критичне співвідношення $p/(p+h) \approx 0.77$ → закуповуємо <strong>77-й перцентиль</strong> попиту.</p>
-<p><strong>Імовірнісна модель.</strong> Глобальний LightGBM для всіх SKU у режимі <strong>квантильної регресії</strong> (α = 0.05 … 0.95) → для кожного SKU
-отримуємо функцію розподілу попиту. Серед ознак — наша ідея з розділу 5 у мініатюрі: <strong>концентрація покупців товару</strong>
+подарункового товару за 4 тижні). Критичне співвідношення $p/(p+h) \approx 0.77$ → закуповуємо 77-й перцентиль попиту.</p>
+<p>Імовірнісна модель. Глобальний LightGBM для всіх SKU у режимі квантильної регресії (α = 0.05 … 0.95) → для кожного SKU
+отримуємо функцію розподілу попиту. Серед ознак — наша ідея з розділу 5 у мініатюрі: концентрація покупців товару
 (індекс Герфіндаля часток клієнтів за 91 день). Товар, який бере один гуртовик, має значно ширший розподіл, ніж товар
 сотні дрібних клієнтів, навіть за однакового середнього попиту.</p>
-<p><strong>Обмеження бюджету</strong> розв'язуємо методом множників Лагранжа: для множника λ оптимум
+<p>Обмеження бюджету розв'язуємо методом множників Лагранжа: для множника λ оптимум
 $q_i = F_i^{-1}\!\big((p_i-\lambda c_i)/(p_i+h_i)\big)$, а λ підбираємо бісекцією так, щоб $\sum c_i q_i = B$.</p>
 </div>
 </div>
@@ -10457,12 +10163,11 @@ $q_i = F_i^{-1}\!\big((p_i-\lambda c_i)/(p_i+h_i)\big)$, а λ підбирає�
     <span class="n">share</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"StockCode"</span><span class="p">,</span> <span class="s2">"CustomerID"</span><span class="p">])</span><span class="o">.</span><span class="n">Quantity</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="n">share</span> <span class="o">=</span> <span class="n">share</span> <span class="o">/</span> <span class="n">share</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"sum"</span><span class="p">)</span>
     <span class="n">f</span><span class="p">[</span><span class="s2">"n_customers"</span><span class="p">]</span> <span class="o">=</span> <span class="n">share</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
-    <span class="n">f</span><span class="p">[</span><span class="s2">"hhi_customers"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">share</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>          <span class="c1"># концентрація покупців</span>
+    <span class="n">f</span><span class="p">[</span><span class="s2">"hhi_customers"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">share</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="n">f</span><span class="p">[</span><span class="s2">"top_customer_share"</span><span class="p">]</span> <span class="o">=</span> <span class="n">share</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
     <span class="n">f</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"StockCode"</span><span class="p">)</span><span class="o">.</span><span class="n">UnitPrice</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
     <span class="n">f</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">h</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"StockCode"</span><span class="p">)</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">min</span><span class="p">())</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">days</span>
     <span class="n">f</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">14</span><span class="p">))</span><span class="o">.</span><span class="n">month</span>
-    <span class="c1"># масштаб товару: середні 28 днів за останній рік → глобальна модель вчиться на відносному попиті</span>
     <span class="n">f</span><span class="p">[</span><span class="s2">"scale"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">age</span> <span class="o">&gt;=</span> <span class="mi">364</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">q364</span> <span class="o">/</span> <span class="mi">13</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">q91</span> <span class="o">/</span> <span class="mf">3.25</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"q28"</span><span class="p">,</span> <span class="s2">"ly_window"</span><span class="p">,</span> <span class="s2">"ly_next"</span><span class="p">]:</span>
         <span class="n">f</span><span class="p">[</span><span class="n">c</span> <span class="o">+</span> <span class="s2">"_rel"</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">f</span><span class="o">.</span><span class="n">scale</span>
@@ -10482,15 +10187,15 @@ $q_i = F_i^{-1}\!\big((p_i-\lambda c_i)/(p_i+h_i)\big)$, а λ підбирає�
                   <span class="n">subsample_freq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">colsample_bytree</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 
 <span class="n">sku_runs</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">all_origins</span><span class="p">:</span>                    <span class="c1"># ранні точки — лише для калібрування, як у розд. 6</span>
+<span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">all_origins</span><span class="p">:</span>
     <span class="n">tr</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">snaps</span> <span class="k">if</span> <span class="n">s</span> <span class="o">+</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">H</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">o</span><span class="p">]</span>
     <span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">SKU_SNAP</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">tr</span><span class="p">]);</span> <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">SKU_TGT</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">tr</span><span class="p">])</span>
-    <span class="n">keep</span> <span class="o">=</span> <span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">scale</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">values</span> <span class="o">&amp;</span> <span class="n">X</span><span class="o">.</span><span class="n">q91</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">values</span>                 <span class="c1"># товар уже продавався</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">scale</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">values</span> <span class="o">&amp;</span> <span class="n">X</span><span class="o">.</span><span class="n">q91</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">values</span>
     <span class="n">X</span><span class="p">,</span> <span class="n">y_rel</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">keep</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span> <span class="o">/</span> <span class="n">X</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
     <span class="n">So</span> <span class="o">=</span> <span class="n">SKU_SNAP</span><span class="p">[</span><span class="n">o</span><span class="p">]</span>
     <span class="n">Q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">lgb</span><span class="o">.</span><span class="n">LGBMRegressor</span><span class="p">(</span><span class="n">objective</span><span class="o">=</span><span class="s2">"quantile"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">SKU_PARAMS</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">SF</span><span class="p">],</span> <span class="n">y_rel</span><span class="p">)</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">So</span><span class="p">[</span><span class="n">SF</span><span class="p">])</span>
                          <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ALPHAS</span><span class="p">])</span> <span class="o">*</span> <span class="n">So</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
-    <span class="n">sku_runs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="n">o</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">SKU_TGT</span><span class="p">[</span><span class="n">o</span><span class="p">],</span> <span class="n">Q</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">Q</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>           <span class="c1"># сортування прибирає перетин квантилів</span>
+    <span class="n">sku_runs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">origin</span><span class="o">=</span><span class="n">o</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">SKU_TGT</span><span class="p">[</span><span class="n">o</span><span class="p">],</span> <span class="n">Q</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">Q</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
                          <span class="n">last_year</span><span class="o">=</span><span class="n">So</span><span class="o">.</span><span class="n">ly_window</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">last28</span><span class="o">=</span><span class="n">So</span><span class="o">.</span><span class="n">q28</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
                          <span class="n">hhi</span><span class="o">=</span><span class="n">So</span><span class="o">.</span><span class="n">hhi_customers</span><span class="o">.</span><span class="n">values</span><span class="p">))</span>
 <span class="n">sku_eval</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">sku_runs</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"origin"</span><span class="p">]</span> <span class="ow">in</span> <span class="n">origins</span><span class="p">]</span>
@@ -10525,7 +10230,7 @@ $q_i = F_i^{-1}\!\big((p_i-\lambda c_i)/(p_i+h_i)\big)$, а λ підбирає�
 <span class="n">c_unit</span><span class="p">,</span> <span class="n">p_short</span><span class="p">,</span> <span class="n">h_over</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">price</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">price</span><span class="p">,</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">price</span>
 <span class="n">CR</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.5</span> <span class="o">+</span> <span class="mf">0.15</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">quantile_at</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>                       <span class="c1"># обернена функція розподілу через інтерполяцію сітки α</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">quantile_at</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">ALPHAS</span><span class="p">,</span> <span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">Q</span><span class="p">])</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">cost</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
@@ -10533,14 +10238,13 @@ $q_i = F_i^{-1}\!\big((p_i-\lambda c_i)/(p_i+h_i)\big)$, а λ підбирає�
 
 <span class="k">def</span><span class="w"> </span><span class="nf">budget_optimal</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
     <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span>
-    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">):</span>                      <span class="c1"># бісекція по λ: менший λ → більше закуповуємо</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">):</span>
         <span class="n">lam</span> <span class="o">=</span> <span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
         <span class="n">q</span> <span class="o">=</span> <span class="n">quantile_at</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="nb">max</span><span class="p">((</span><span class="mf">0.5</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">lam</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.65</span><span class="p">,</span> <span class="n">ALPHAS</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
         <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">c_unit</span> <span class="o">*</span> <span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">B</span> <span class="k">else</span> <span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">lam</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">q</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">recalibrated</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
-    <span class="c1"># PIT минулих прогнозів, чиї вікна вже закрились: «номінальний α → фактичний α»</span>
     <span class="n">past</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">sku_runs</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"origin"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">o</span> <span class="o">-</span> <span class="n">D</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">H</span><span class="p">)][</span><span class="o">-</span><span class="n">window</span><span class="p">:]</span>
     <span class="n">pit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">ALPHAS</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"Q"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"y"</span><span class="p">])]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">past</span><span class="p">])</span>
     <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">pit</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span>
@@ -10693,8 +10397,7 @@ $q_i = F_i^{-1}\!\big((p_i-\lambda c_i)/(p_i+h_i)\big)$, а λ підбирає�
 <div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Калібрування квантилів і ефект концентрації покупців</span>
-<span class="n">Y_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">sku_eval</span><span class="p">]);</span> <span class="n">Q_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"Q"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">sku_eval</span><span class="p">])</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">Y_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">sku_eval</span><span class="p">]);</span> <span class="n">Q_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"Q"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">sku_eval</span><span class="p">])</span>
 <span class="n">H_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"hhi"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">sku_eval</span><span class="p">])</span>
 <span class="n">PAIRS</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">)]</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">covered</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">):</span>
@@ -10832,22 +10535,22 @@ $q_i = F_i^{-1}\!\big((p_i-\lambda c_i)/(p_i+h_i)\big)$, а λ підбирає�
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Що з цього випливає:</strong></p>
+<p>Що з цього випливає:</p>
 <ul>
-<li><strong>Квантильний newsvendor — найдешевша політика: −15% витрат</strong> проти «закупити як торік» за того ж fill rate (85% проти 84%)
+<li>Квантильний newsvendor — найдешевша політика: −15% витрат проти «закупити як торік» за того ж fill rate (85% проти 84%)
 і з на 8% меншим капіталом у закупівлі.</li>
-<li>Точковий прогноз (медіана) дає майже такий самий результат, як «як торік» (+1%). <strong>Точність сама по собі грошей не економить,
-економить правильний квантиль.</strong> Дефіцит у 3.3 раза дорожчий за надлишок, тож закупівля «по медіані» систематично замала
+<li>Точковий прогноз (медіана) дає майже такий самий результат, як «як торік» (+1%). Точність сама по собі грошей не економить,
+економить правильний квантиль. Дефіцит у 3.3 раза дорожчий за надлишок, тож закупівля «по медіані» систематично замала
 (fill rate 74.5%).</li>
 <li>За бюджету на 20% меншого оптимум Лагранжа кращий за пропорційне урізання (−5% проти −3%): в першу чергу урізає товари
 з широким розподілом. Обидва варіанти використовують на 26% менше капіталу, ніж «як торік», і все одно дешевші.</li>
-<li><strong>Концентрація покупців підтвердилась на рівні SKU:</strong> товари, які беруть 1–2 гуртовики, мають на 78% ширший відносний інтервал
+<li>Концентрація покупців підтвердилась на рівні SKU: товари, які беруть 1–2 гуртовики, мають на 78% ширший відносний інтервал
 (1.67 проти 0.94).</li>
-<li><strong>Калібрування.</strong> Сирі квантилі SKU надто впевнені (73% покриття при номіналі 80%). Перекалібрування за PIT минулих прогнозів
-(тих, чиї вікна вже закрились) дає <strong>82% / 91%</strong> при номіналі 80% / 90%. Але витрати після нього не менші (−13% проти −15%):
-перекалібрування зсуває закупівлю в хвіст розподілу, де квантильні моделі найменш стабільні. <strong>Добре калібрування і
-мінімальні витрати — різні цілі.</strong> Для інтервалів беремо перекалібровані квантилі, для закупівель — сирі.</li>
-<li><strong>Чутливість (розд. 7.1):</strong> квантильний newsvendor дешевший за «як торік» у <strong>всіх п'яти</strong> сценаріях витрат (від −15% до −35%).
+<li>Калібрування. Сирі квантилі SKU надто впевнені (73% покриття при номіналі 80%). Перекалібрування за PIT минулих прогнозів
+(тих, чиї вікна вже закрились) дає 82% / 91% при номіналі 80% / 90%. Але витрати після нього не менші (−13% проти −15%):
+перекалібрування зсуває закупівлю в хвіст розподілу, де квантильні моделі найменш стабільні. Добре калібрування і
+мінімальні витрати — різні цілі. Для інтервалів беремо перекалібровані квантилі, для закупівель — сирі.</li>
+<li>Чутливість (розд. 7.1): квантильний newsvendor дешевший за «як торік» у всіх п'яти сценаріях витрат (від −15% до −35%).
 Точковий прогноз то кращий, то гірший (від −35% до +30%) залежно від припущень. Висновок «рішення треба приймати за
 квантилем, а не за медіаною» від припущень про витрати не залежить.</li>
 </ul>
@@ -10863,16 +10566,16 @@ $q_i = F_i^{-1}\!\big((p_i-\lambda c_i)/(p_i+h_i)\big)$, а λ підбирає�
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
 <h2 id="8.-%D0%92%D0%B8%D1%81%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8">8. Висновки<a class="anchor-link" href="#8.-%D0%92%D0%B8%D1%81%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8">¶</a></h2><ol>
-<li><strong>Фундамент.</strong> Очищення (дублікати, службові коди, <em>парні</em> скасування), rolling-origin бектест без витоку і чесні бенчмарки.
+<li>Фундамент. Очищення (дублікати, службові коди, <em>парні</em> скасування), rolling-origin бектест без витоку і чесні бенчмарки.
 LightGBM — найкращий на денному рівні (WAPE 27.5%, MASE 0.86).</li>
-<li><strong>Межа точності.</strong> Експеримент з оракулом показав, що ≈ 88% денної похибки — це випадковий розмір гуртових замовлень.
+<li>Межа точності. Експеримент з оракулом показав, що ≈ 88% денної похибки — це випадковий розмір гуртових замовлень.
 Тому ми перестали змагатися за денний WAPE і перейшли до горизонту, на якому приймаються рішення (28 днів).</li>
-<li><strong>Прогноз через клієнтів.</strong> Модель на рівні клієнта знає те, чого не бачить агрегований ряд (хто активний, хто «на черзі»).
+<li>Прогноз через клієнтів. Модель на рівні клієнта знає те, чого не бачить агрегований ряд (хто активний, хто «на черзі»).
 Вона прибрала систематичне заниження (bias −0.4%, незначущий, проти −10% у LightGBM, p = 0.002).
 Найменша похибка 28-денної суми (8.7%) статистично від LightGBM і сезонного naive не відрізняється, і ми цього не приховуємо.</li>
-<li><strong>Невизначеність має структуру.</strong> Клієнти не незалежні: 56% невизначеності — спільний шок, 44% — «хто прийде».
+<li>Невизначеність має структуру. Клієнти не незалежні: 56% невизначеності — спільний шок, 44% — «хто прийде».
 Після врахування спільного шоку інтервали калібровані, а невизначеність зосереджена в ~20 клієнтах.</li>
-<li><strong>Цінність у £.</strong> На 100 топових SKU квантильний newsvendor зменшує витрати на 15% проти правила «як торік», і ця перевага
+<li>Цінність у £. На 100 топових SKU квантильний newsvendor зменшує витрати на 15% проти правила «як торік», і ця перевага
 зберігається в усіх сценаріях витрат (від −15% до −35%). Точковий прогноз стабільного ефекту не дає: гроші економить
 правильний квантиль, а не точність.</li>
 </ol>
